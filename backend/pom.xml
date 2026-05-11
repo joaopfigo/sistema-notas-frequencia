@@ -10,10 +10,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.empresa.dti</groupId>
-    <artifactId>dti-backend</artifactId>
+    <groupId>com.empresa.academico</groupId>
+    <artifactId>sistema-notas-frequencia-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>dti-backend</name>
+    <name>sistema-notas-frequencia-backend</name>
     <description>API para cadastro e cálculo de médias de alunos</description>
     <packaging>jar</packaging>
 

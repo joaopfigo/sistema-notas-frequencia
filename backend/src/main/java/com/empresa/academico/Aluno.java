@@ -1,4 +1,4 @@
-package com.empresa.dti;
+package com.empresa.academico;
 
 import java.util.List;
 

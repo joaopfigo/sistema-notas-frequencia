@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "dti-projeto",
-    "slug": "dti-projeto",
+    "name": "sistema-notas-frequencia",
+    "slug": "sistema-notas-frequencia",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "dtiprojeto",
+    "scheme": "sistemanotasfrequencia",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
