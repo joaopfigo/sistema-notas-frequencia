@@ -1,0 +1,54 @@
+name: Pipeline DevOps
+
+on:
+  push:
+    branches: ["main", "estrutura-devops"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend:
+    name: Build do backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Compilar backend
+        working-directory: backend
+        run: mvn test
+
+  terraform:
+    name: Validar Terraform
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Inicializar Terraform
+        working-directory: infra/terraform
+        run: terraform init
+
+      - name: Verificar formatacao
+        working-directory: infra/terraform
+        run: terraform fmt -check
+
+      - name: Validar configuracao
+        working-directory: infra/terraform
+        run: terraform validate
+
+      - name: Gerar plano de execucao
+        working-directory: infra/terraform
+        run: terraform plan
